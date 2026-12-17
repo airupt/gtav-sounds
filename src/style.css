@@ -1,0 +1,186 @@
+:root {
+  --bg: #ffffff;
+  --side: #f6f7f9;
+  --fg: #1d232a;
+  --muted: #6b7682;
+  --line: #e1e5ea;
+  --accent: #2f6fdf;
+  --sel: #e3ecfc;
+  --hit: #fff6d6;
+  font: 14px/1.4 system-ui, sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+html, body { margin: 0; height: 100%; }
+
+body { display: flex; flex-direction: column; overflow: hidden; }
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+#q {
+  flex: 1 1 320px;
+  font: inherit;
+  font-size: 15px;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  outline: none;
+}
+
+#q:focus { border-color: var(--accent); }
+
+#count { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+#body { flex: 1; display: flex; min-height: 0; }
+
+#sets {
+  width: 380px;
+  flex: none;
+  overflow-y: auto;
+  background: var(--side);
+  border-right: 1px solid var(--line);
+}
+
+button { font: inherit; color: inherit; }
+
+.set {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 14px;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.set:hover { background: #eceff3; }
+
+.set.on { background: var(--sel); color: var(--accent); }
+
+.set .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 13px ui-monospace, Consolas, monospace; }
+
+.n { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+#detail { flex: 1; overflow-y: auto; padding: 16px 20px 40px; }
+
+.head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+
+.title { padding: 0; border: 0; background: none; font: 600 16px ui-monospace, Consolas, monospace; cursor: copy; text-align: left; overflow-wrap: anywhere; }
+
+.title:hover { color: var(--accent); }
+
+.sound { display: flex; align-items: center; gap: 12px; padding: 5px 6px; border-radius: 6px; }
+
+.sound:hover { background: var(--side); }
+
+.sound.hit { background: var(--hit); }
+
+.play {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg);
+  cursor: pointer;
+  position: relative;
+}
+
+.play::after {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 8px;
+  border-style: solid;
+  border-width: 6px 0 6px 10px;
+  border-color: transparent transparent transparent currentColor;
+}
+
+.play.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.play.on::after { left: 9px; top: 9px; width: 10px; height: 10px; border: 0; background: currentColor; }
+
+.play:disabled { opacity: 0.3; cursor: default; }
+
+.sound .name {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: 13px ui-monospace, Consolas, monospace;
+  cursor: copy;
+  overflow-wrap: anywhere;
+}
+
+.sound .name:hover { color: var(--accent); }
+
+.len { width: 52px; text-align: right; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+.code {
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  font-size: 12px;
+  cursor: copy;
+}
+
+.code:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+
+.code:disabled { opacity: 0.35; cursor: default; }
+
+.empty { color: var(--muted); }
+
+#back { display: none; }
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translate(-50%, 20px);
+  max-width: calc(100% - 32px);
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--fg);
+  color: var(--bg);
+  opacity: 0;
+  transition: 0.18s;
+  pointer-events: none;
+  font: 13px ui-monospace, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+#toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 760px) {
+  #sets { width: auto; flex: 1; border-right: 0; }
+  main { display: none; }
+  body.viewing #sets { display: none; }
+  body.viewing main { display: flex; }
+  #back {
+    display: block;
+    align-self: flex-start;
+    margin: 10px 16px 0;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+  }
+  .len { display: none; }
+}
